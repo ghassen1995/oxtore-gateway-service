@@ -1,0 +1,43 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: staff-service
+              uri: lb://oxtore-staff
+              predicates:
+                - Path=/stores/*/staff, /stores/*/staff/**
+
+            - id: store-service
+              uri: lb://oxtore-store
+              predicates:
+                - Path=/stores, /stores/**
+
+            - id: product-service
+              uri: lb://oxtore-product
+              predicates:
+                - Path=/products, /products/**
+
+            - id: stock-service
+              uri: lb://oxtore-stock
+              predicates:
+                - Path=/stocks, /stocks/**
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-service:8761/eureka/
+
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE
